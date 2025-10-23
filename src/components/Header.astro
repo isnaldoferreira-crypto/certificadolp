@@ -1,0 +1,135 @@
+---
+import { Shield, Menu, X } from '@lucide/astro';
+---
+
+<header id="header" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-md transition-all duration-300">
+  <nav class="container-custom">
+    <div class="flex items-center justify-between h-20">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center space-x-2 group">
+        <div class="bg-gradient-primary p-2 rounded-lg group-hover:scale-110 transition-transform duration-300">
+          <Shield class="w-8 h-8 text-slate-800" />
+        </div>
+        <span class="text-2xl font-display font-bold text-gradient">CertificaDigital</span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <ul class="hidden md:flex items-center space-x-8">
+        <li><a href="#beneficios" class="nav-link">Benefícios</a></li>
+        <li><a href="#como-funciona" class="nav-link">Como Funciona</a></li>
+        <li><a href="#planos" class="nav-link">Planos</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+      </ul>
+
+      <!-- CTA Button -->
+      <div class="hidden md:block">
+        <a href="#planos" class="btn-primary">
+          Adquirir Agora
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-primary-500 hover:text-secondary-500 transition-colors" aria-label="Menu">
+        <Menu class="w-6 h-6" id="menu-icon" />
+        <X class="w-6 h-6 hidden" id="close-icon" />
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
+    <ul class="container-custom py-4 space-y-4">
+      <li><a href="#beneficios" class="mobile-nav-link">Benefícios</a></li>
+      <li><a href="#como-funciona" class="mobile-nav-link">Como Funciona</a></li>
+      <li><a href="#planos" class="mobile-nav-link">Planos</a></li>
+      <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
+      <li class="pt-2">
+        <a href="#planos" class="btn-primary w-full block text-center">
+          Adquirir Agora
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<style>
+  .nav-link {
+    color: var(--color-gray-700);
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    color: var(--color-primary-500);
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-secondary-500);
+    transition: width 0.3s;
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .mobile-nav-link {
+    display: block;
+    color: var(--color-gray-700);
+    font-weight: 500;
+    padding: 0.5rem 0;
+    transition: color 0.3s;
+    text-decoration: none;
+  }
+
+  .mobile-nav-link:hover {
+    color: var(--color-primary-500);
+  }
+</style>
+
+<script>
+  // Mobile menu toggle
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+  const closeIcon = document.getElementById('close-icon');
+
+  mobileMenuBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+    menuIcon?.classList.toggle('hidden');
+    closeIcon?.classList.toggle('hidden');
+  });
+
+  // Close mobile menu when clicking on links
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu?.classList.add('hidden');
+      menuIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+    });
+  });
+
+  // Header scroll effect
+  let lastScroll = 0;
+  const header = document.getElementById('header');
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    
+    if (currentScroll > 100) {
+      header?.classList.add('shadow-lg');
+    } else {
+      header?.classList.remove('shadow-lg');
+    }
+    
+    lastScroll = currentScroll;
+  });
+</script>

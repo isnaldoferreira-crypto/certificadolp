@@ -1,0 +1,127 @@
+---
+import { ArrowRight, CheckCircle2, Shield } from '@lucide/astro';
+---
+
+<section id="home" class="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden bg-gradient-to-br from-gray-50 to-white">
+  <!-- Background decorative elements -->
+  <div class="absolute top-20 right-0 w-96 h-96 bg-primary-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"></div>
+  <div class="absolute bottom-20 left-0 w-96 h-96 bg-secondary-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float animation-delay-400"></div>
+
+  <div class="container-custom relative z-10">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <!-- Left Column - Content -->
+      <div class="animate-slide-up">
+        <div class="inline-block bg-secondary-50 text-secondary-600 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+          🔒 Segurança e Confiança Garantidas
+        </div>
+        
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-primary-500 leading-tight mb-6">
+          Seu <span class="text-gradient-orange">Certificado Digital</span> em Minutos
+        </h1>
+        
+        <p class="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed">
+          Emissão rápida de certificados digitais A1 e A3 com total segurança. 
+          Suporte especializado e atendimento humanizado para você ou sua empresa.
+        </p>
+
+        <!-- Benefits list -->
+        <ul class="space-y-4 mb-10">
+          <li class="flex items-start space-x-3">
+            <CheckCircle2 class="w-6 h-6 text-secondary-500 flex-shrink-0 mt-1" />
+            <span class="text-gray-700 text-lg">Emissão em até 24 horas</span>
+          </li>
+          <li class="flex items-start space-x-3">
+            <CheckCircle2 class="w-6 h-6 text-secondary-500 flex-shrink-0 mt-1" />
+            <span class="text-gray-700 text-lg">Suporte técnico especializado</span>
+          </li>
+          <li class="flex items-start space-x-3">
+            <CheckCircle2 class="w-6 h-6 text-secondary-500 flex-shrink-0 mt-1" />
+            <span class="text-gray-700 text-lg">Validade de 1 a 3 anos</span>
+          </li>
+        </ul>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#planos" class="btn-primary flex items-center justify-center space-x-2 group">
+            <span>Adquirir Certificado</span>
+            <ArrowRight class="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          </a>
+          <a href="#como-funciona" class="btn-outline flex items-center justify-center">
+            Como Funciona
+          </a>
+        </div>
+
+        <!-- Trust indicators -->
+        <div class="mt-10 pt-10 border-t border-gray-200">
+          <div class="flex flex-wrap items-center gap-6 text-sm text-gray-500">
+            <div class="flex items-center space-x-2">
+              <Shield class="w-5 h-5 text-primary-500" />
+              <span>100% Seguro</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <CheckCircle2 class="w-5 h-5 text-primary-500" />
+              <span>+10.000 Clientes</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <CheckCircle2 class="w-5 h-5 text-primary-500" />
+              <span>ICP-Brasil Certificado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column - Visual -->
+      <div class="relative animate-slide-up animation-delay-200">
+        <div class="relative">
+          <!-- Main card -->
+          <div class="bg-white rounded-2xl shadow-xl-primary p-8 relative z-10 transform hover:scale-105 transition-transform duration-300">
+            <div class="flex items-center justify-between mb-6">
+              <div class="bg-gradient-primary p-3 rounded-lg">
+                <Shield class="w-10 h-10 text-white" />
+              </div>
+              <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold">
+                Ativo
+              </span>
+            </div>
+            
+            <h3 class="text-2xl font-display font-bold text-primary-500 mb-2">
+              e-CPF A3
+            </h3>
+            <p class="text-gray-600 mb-6">Válido por 3 anos</p>
+            
+            <div class="space-y-3 mb-6">
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-600">Titular:</span>
+                <span class="font-semibold text-primary-500">João da Silva</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-600">CPF:</span>
+                <span class="font-semibold text-primary-500">***.***.***-**</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-600">Validade:</span>
+                <span class="font-semibold text-green-600">24/12/2027</span>
+              </div>
+            </div>
+            
+            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-secondary-500 to-secondary-600 rounded-full" style="width: 85%"></div>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">85% do período de validade restante</p>
+          </div>
+
+          <!-- Floating badges -->
+          <div class="absolute -top-6 -right-6 bg-secondary-500 text-white px-6 py-3 rounded-full shadow-xl-secondary animate-pulse-slow z-20 hidden md:block">
+            <p class="font-bold text-lg">24h</p>
+            <p class="text-xs">Emissão Rápida</p>
+          </div>
+          
+          <div class="absolute -bottom-6 -left-6 bg-primary-500 text-white px-6 py-3 rounded-full shadow-xl-primary animate-pulse-slow animation-delay-400 z-20 hidden md:block">
+            <p class="font-bold text-lg">100%</p>
+            <p class="text-xs">Seguro</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

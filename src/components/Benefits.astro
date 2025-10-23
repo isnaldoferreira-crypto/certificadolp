@@ -1,0 +1,99 @@
+---
+import { Shield, Clock, HeadphonesIcon, FileCheck, Lock, Zap } from '@lucide/astro';
+
+const benefits = [
+  {
+    icon: Clock,
+    title: 'Emissão Rápida',
+    description: 'Certificado emitido em até 24 horas após validação dos documentos.',
+    color: 'secondary'
+  },
+  {
+    icon: Shield,
+    title: 'Máxima Segurança',
+    description: 'Tecnologia de criptografia avançada seguindo padrões ICP-Brasil.',
+    color: 'primary'
+  },
+  {
+    icon: HeadphonesIcon,
+    title: 'Suporte Especializado',
+    description: 'Equipe dedicada pronta para ajudar em todas as etapas do processo.',
+    color: 'secondary'
+  },
+  {
+    icon: FileCheck,
+    title: 'Validade Estendida',
+    description: 'Certificados com validade de 1 a 3 anos conforme sua necessidade.',
+    color: 'primary'
+  },
+  {
+    icon: Lock,
+    title: 'Conformidade Legal',
+    description: 'Totalmente conforme legislação brasileira e normas da ICP-Brasil.',
+    color: 'secondary'
+  },
+  {
+    icon: Zap,
+    title: 'Processo Simplificado',
+    description: 'Documentação e validação 100% online, sem burocracia.',
+    color: 'primary'
+  }
+];
+---
+
+<section id="beneficios" class="section-padding bg-white">
+  <div class="container-custom">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16 animate-slide-up">
+      <span class="text-secondary-500 font-semibold text-sm uppercase tracking-wider">
+        Por que escolher
+      </span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-primary-500 mt-3 mb-6">
+        Benefícios do Nosso <span class="text-gradient-orange">Certificado Digital</span>
+      </h2>
+      <p class="text-lg text-gray-600">
+        Oferecemos a melhor experiência em certificação digital com segurança, agilidade e suporte incomparável.
+      </p>
+    </div>
+
+    <!-- Benefits Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {benefits.map((benefit, index) => (
+        <div 
+          class={`bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl shadow-lg hover:shadow-xl-${benefit.color} transition-all duration-300 card-hover animate-slide-up`}
+          style={`animation-delay: ${index * 100}ms`}
+        >
+          <div class={`inline-flex p-4 rounded-xl bg-gradient-${benefit.color} mb-6`}>
+            <benefit.icon class="w-8 h-8 text-white" />
+          </div>
+          
+          <h3 class="text-xl font-display font-bold text-primary-500 mb-3">
+            {benefit.title}
+          </h3>
+          
+          <p class="text-gray-600 leading-relaxed">
+            {benefit.description}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Stats Section -->
+    <div class="mt-20 bg-gradient-primary rounded-3xl p-12 text-white">
+      <div class="grid md:grid-cols-3 gap-8 text-center">
+        <div class="animate-scale-in">
+          <p class="text-5xl text-primary-500 te font-display font-bold mb-2">+10k</p>
+          <p class="text-primary-500 text-lg">Certificados Emitidos</p>
+        </div>
+        <div class="animate-scale-in animation-delay-200">
+          <p class="text-5xl font-display text-primary-500 font-bold mb-2">98%</p>
+          <p class="text-primary-500 text-lg">Satisfação dos Clientes</p>
+        </div>
+        <div class="animate-scale-in animation-delay-400">
+          <p class="text-5xl font-display  text-primary-500 font-bold mb-2">24h</p>
+          <p class="text-primary-500 text-lg">Tempo Médio de Emissão</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,176 @@
+---
+import { Check, Star, Zap } from '@lucide/astro';
+
+const plans = [
+  {
+    name: 'e-CPF A1',
+    subtitle: '1 Ano de Validade',
+    price: '165',
+    originalPrice: '220',
+    description: 'Ideal para pessoa física com uso esporádico',
+    features: [
+      'Validade de 1 ano',
+      'Instalação em computador',
+      'Uso ilimitado',
+      'Suporte técnico incluso',
+      'Emissão em até 24h',
+      'Renovação facilitada'
+    ],
+    popular: false,
+    cta: 'Adquirir e-CPF A1'
+  },
+  {
+    name: 'e-CPF A3',
+    subtitle: '3 Anos de Validade',
+    price: '285',
+    originalPrice: '380',
+    description: 'Melhor custo-benefício para pessoa física',
+    features: [
+      'Validade de 3 anos',
+      'Token ou cartão + leitora',
+      'Uso ilimitado',
+      'Máxima segurança',
+      'Suporte prioritário',
+      'Emissão em até 24h',
+      'Portabilidade total',
+      'Videoconferência inclusa'
+    ],
+    popular: true,
+    cta: 'Adquirir e-CPF A3'
+  },
+  {
+    name: 'e-CNPJ A1',
+    subtitle: '1 Ano de Validade',
+    price: '245',
+    originalPrice: '320',
+    description: 'Perfeito para empresas pequenas',
+    features: [
+      'Validade de 1 ano',
+      'Instalação em computador',
+      'Uso ilimitado',
+      'Ideal para NFe',
+      'Suporte técnico incluso',
+      'Emissão em até 24h'
+    ],
+    popular: false,
+    cta: 'Adquirir e-CNPJ A1'
+  },
+  {
+    name: 'e-CNPJ A3',
+    subtitle: '3 Anos de Validade',
+    price: '385',
+    originalPrice: '510',
+    description: 'Solução completa para sua empresa',
+    features: [
+      'Validade de 3 anos',
+      'Token ou cartão + leitora',
+      'Uso ilimitado',
+      'Máxima segurança',
+      'Suporte prioritário',
+      'Emissão em até 24h',
+      'Ideal para múltiplos sócios',
+      'Videoconferência inclusa'
+    ],
+    popular: false,
+    cta: 'Adquirir e-CNPJ A3'
+  }
+];
+---
+
+<section id="planos" class="section-padding bg-white">
+  <div class="container-custom">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16 animate-slide-up">
+      <span class="text-secondary-500 font-semibold text-sm uppercase tracking-wider">
+        Escolha o seu
+      </span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-primary-500 mt-3 mb-6">
+        Planos e <span class="text-gradient-orange">Preços Especiais</span>
+      </h2>
+      <p class="text-lg text-gray-600">
+        Os melhores preços do mercado com qualidade e suporte garantidos. Parcelamento disponível.
+      </p>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {plans.map((plan, index) => (
+        <div 
+          class={`relative bg-gradient-to-br ${plan.popular ? 'from-primary-500 to-primary-700' : 'from-gray-50 to-white'} rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 card-hover animate-slide-up ${plan.popular ? 'ring-4 ring-secondary-500 scale-105' : ''}`}
+          style={`animation-delay: ${index * 100}ms`}
+        >
+          {plan.popular && (
+            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-secondary px-6 py-2 rounded-full shadow-lg flex items-center space-x-2">
+              <Star className="w-4 h-4 text-white fill-white" />
+              <span class="text-white font-bold text-sm">Mais Popular</span>
+            </div>
+          )}
+
+          <div class={`${plan.popular ? 'text-white' : 'text-primary-500'}`}>
+            <h3 class="text-2xl font-display font-bold mb-1">{plan.name}</h3>
+            <p class={`text-sm mb-6 ${plan.popular ? 'text-primary-100' : 'text-gray-500'}`}>
+              {plan.subtitle}
+            </p>
+
+            <div class="mb-6">
+              <div class="flex items-baseline space-x-2">
+                <span class={`text-sm line-through ${plan.popular ? 'text-primary-200' : 'text-gray-400'}`}>
+                  R$ {plan.originalPrice}
+                </span>
+              </div>
+              <div class="flex items-baseline">
+                <span class="text-sm font-semibold">R$</span>
+                <span class="text-5xl font-display font-bold">{plan.price}</span>
+              </div>
+              <p class={`text-sm mt-2 ${plan.popular ? 'text-primary-100' : 'text-gray-500'}`}>
+                ou em até 12x sem juros
+              </p>
+            </div>
+
+            <p class={`text-sm mb-6 ${plan.popular ? 'text-primary-100' : 'text-gray-600'}`}>
+              {plan.description}
+            </p>
+
+            <ul class="space-y-3 mb-8">
+              {plan.features.map((feature) => (
+                <li class="flex items-start space-x-3">
+                  <Check className={`w-5 h-5 flex-shrink-0 mt-0.5 ${plan.popular ? 'text-secondary-300' : 'text-secondary-500'}`} />
+                  <span class={`text-sm ${plan.popular ? 'text-white' : 'text-gray-600'}`}>
+                    {feature}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <button class={`w-full py-4 rounded-lg font-bold text-center transition-all duration-300 hover:scale-105 ${plan.popular ? 'bg-secondary-500 hover:bg-secondary-600 text-white shadow-xl' : 'bg-primary-500 hover:bg-primary-600 text-white'}`}>
+              {plan.cta}
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Additional Info -->
+    <div class="mt-16 text-center animate-slide-up">
+      <div class="bg-gradient-to-r from-secondary-50 to-primary-50 rounded-2xl p-8 inline-block">
+        <div class="flex items-center justify-center space-x-6 flex-wrap gap-4">
+          <div class="flex items-center space-x-2">
+            <Zap className="w-6 h-6 text-secondary-500" />
+            <span class="font-semibold text-gray-700">Emissão em 24h</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <Check className="w-6 h-6 text-primary-500" />
+            <span class="font-semibold text-gray-700">Suporte Incluso</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <Star className="w-6 h-6 text-secondary-500" />
+            <span class="font-semibold text-gray-700">Satisfação Garantida</span>
+          </div>
+        </div>
+      </div>
+      <p class="text-gray-500 text-sm mt-6">
+        💳 Aceitamos todas as formas de pagamento • 🔒 Ambiente 100% seguro
+      </p>
+    </div>
+  </div>
+</section>
